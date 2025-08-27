@@ -64,7 +64,6 @@ class CryptoViewModel(private val repository: CryptoRepository) : ViewModel() {
 
     private val _searchText = MutableStateFlow("")
     val searchText: StateFlow<String> = _searchText.asStateFlow()
-
     private val _sortCriteria = MutableStateFlow(SortCriteria.NONE)
     val sortCriteria: StateFlow<SortCriteria> = _sortCriteria.asStateFlow()
 
@@ -75,8 +74,7 @@ class CryptoViewModel(private val repository: CryptoRepository) : ViewModel() {
                     cryptos.data
                 } else {
                     cryptos.data.filter { coin ->
-                        coin.name.contains(text, ignoreCase = true) ||
-                                coin.symbol.contains(text, ignoreCase = true)
+                        coin.name.contains(text, ignoreCase = true) || coin.symbol.contains(text, ignoreCase = true)
                     }
                 }
                 Result.Success(filteredList)

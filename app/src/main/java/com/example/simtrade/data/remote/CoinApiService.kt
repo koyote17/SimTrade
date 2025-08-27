@@ -12,7 +12,6 @@ import retrofit2.http.Query
 interface CoinApiService {
 
     @GET("coins/markets")
-
 fun getCoinMarkets(
     @Query("vs_currency") vsCurrency: String,
     @Query("order") order: String = "market_cap_desc",
@@ -20,6 +19,27 @@ fun getCoinMarkets(
     @Query("sparkline") sparkline: Boolean = false,
     @Query("price_change_percentage") priceChangePercentage: String = "24h"
 ): Single<List<CryptoCurrency>>
+
+<<<<<<< Updated upstream
+    @GET("coins/{id}")
+    fun getCoinDetails(
+        @Path("id") coinId: String,
+        @Query("localization") localization: String = "false",
+        @Query("sparkline") sparkline: Boolean = false,
+        @Query("community_data") communityData: Boolean = false,
+        @Query("developer_data") developerData: Boolean = false
+    ): Single<CoinDetailsResponse>
+=======
+
+@GET("coins/{id}")
+fun getCoinDetails(
+    @Path("id") coinId: String,
+    @Query("localization") localization: String,
+    @Query("sparkline") sparkline: Boolean,
+    @Query("community_data") communityData: Boolean = false,
+    @Query("developer_data") developerData: Boolean = false
+): Single<CoinDetailsResponse>
+>>>>>>> Stashed changes
 
     @GET("coins/{id}/market_chart")
     fun getMarketChartLast24h(

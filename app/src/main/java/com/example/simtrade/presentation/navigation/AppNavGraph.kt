@@ -37,7 +37,6 @@ fun AppNavGraph() {
     val context = LocalContext.current.applicationContext
     val app = remember(context) { context as SimTradeApp }
 
-    // Używamy już zdefiniowanego w SimTradeApp repozytorium
     val cryptoRepository = remember { app.cryptoRepository }
     val cryptoViewModel = remember { CryptoViewModel(cryptoRepository) }
 
