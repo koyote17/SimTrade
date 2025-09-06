@@ -1,12 +1,14 @@
 package com.example.simtrade.presentation.viewmodel
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.simtrade.data.local.entities.FavCryptoEntity
 import com.example.simtrade.data.local.entities.UserEntity
 import com.example.simtrade.data.local.entities.WalletEntity
-import com.example.simtrade.data.model.CryptoCurrency
-import com.example.simtrade.data.model.FiatRates
+import com.example.simtrade.data.models.CoinDetailsResponse
+import com.example.simtrade.data.models.CryptoCurrency
+import com.example.simtrade.data.models.FiatRates
 import com.example.simtrade.data.repository.CryptoRepository
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
@@ -66,6 +68,9 @@ class CryptoViewModel(private val repository: CryptoRepository) : ViewModel() {
     val searchText: StateFlow<String> = _searchText.asStateFlow()
     private val _sortCriteria = MutableStateFlow(SortCriteria.NONE)
     val sortCriteria: StateFlow<SortCriteria> = _sortCriteria.asStateFlow()
+
+    private val _cryptoDetails = MutableStateFlow<Result<CoinDetailsResponse>>(Result.Loading)
+    val cryptoDetails: StateFlow<Result<CoinDetailsResponse>> = _cryptoDetails.asStateFlow()
 
     val filteredAndSortedCryptos: StateFlow<Result<List<CryptoCurrency>>> =
         _allCryptos.combine(_searchText) { cryptos, text ->
@@ -187,6 +192,20 @@ class CryptoViewModel(private val repository: CryptoRepository) : ViewModel() {
         viewModelScope.launch {
             repository.getWalletItems(userId).collect { walletItemsList ->
                 _walletItems.value = walletItemsList
+            }
+        }
+    }
+
+    fun fetchCryptoDetails(coinId: String){
+        viewModelScope.launch {
+            _cryptoDetails.value = Result.Loading
+            try {
+                val details = repository.getCoinDetails(coinId).await()
+                _cryptoDetails.value = Result.Success(details)
+                Log.d("CryptoViewModel", "Fetched details for $coinId successfully.")
+            } catch (e: Exception) {
+                _cryptoDetails.value = Result.Error(e.message ?: "An unknown error has occurred.")
+                Log.e("CryptoViewModel", "Error fetching details for $coinId: ${e.message}")
             }
         }
     }

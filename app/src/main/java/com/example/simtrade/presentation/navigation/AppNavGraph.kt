@@ -26,7 +26,10 @@ import com.example.simtrade.presentation.screens.LoginScreen
 import com.example.simtrade.presentation.viewmodel.AuthViewModel
 import com.example.simtrade.presentation.viewmodel.CryptoViewModel
 import androidx.compose.ui.platform.LocalContext
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
 import com.example.SimTradeApp
+import com.example.simtrade.presentation.screens.CryptoDetailsScreen
 import com.example.simtrade.presentation.screens.WalletDetailsScreen
 
 @Composable
@@ -94,7 +97,23 @@ fun AppNavGraph() {
                 composable("all_cryptos") {
                     AllCryptosScreen(
                         viewModel = cryptoViewModel,
-                        onNavigateToDetailScreen = { navController.navigate("wallet_details") }
+                        onNavigateToDetailScreen = { coinId ->
+                            navController.navigate("crypto_details/$coinId")
+                        },
+                        onNavigateToWalletScreen = {
+                            navController.navigate("wallet_screen")
+                        }
+                    )
+                }
+                composable(
+                    "crypto_details/{coinId}",
+                    arguments = listOf(navArgument("coinId") { type = NavType.StringType })
+                ) { backStackEntry ->
+                    val coinId = backStackEntry.arguments?.getString("coinId")
+                    CryptoDetailsScreen(
+                        viewModel = cryptoViewModel,
+                        coinId = coinId,
+                        onNavigateBack = { navController.popBackStack() }
                     )
                 }
                 composable("buy_sell") { BuySellScreen() }

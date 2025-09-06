@@ -5,7 +5,7 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material.icons.rounded.DateRange
-import com.example.simtrade.data.model.BottomNavItem
+import com.example.simtrade.data.models.BottomNavItem
 
 
 object BottomNavItems{

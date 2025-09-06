@@ -6,7 +6,8 @@ import com.example.simtrade.data.local.dao.WalletDao
 import com.example.simtrade.data.local.entities.FavCryptoEntity
 import com.example.simtrade.data.local.entities.UserEntity
 import com.example.simtrade.data.local.entities.WalletEntity
-import com.example.simtrade.data.model.CryptoCurrency
+import com.example.simtrade.data.models.CoinDetailsResponse
+import com.example.simtrade.data.models.CryptoCurrency
 import com.example.simtrade.data.remote.CoinApiService
 import io.reactivex.rxjava3.core.Single
 import kotlinx.coroutines.flow.Flow
@@ -21,6 +22,10 @@ class CryptoRepository(
 
     fun getCryptos(vsCurrency: String): Single<List<CryptoCurrency>>{
         return api.getCoinMarkets(vsCurrency = vsCurrency)
+    }
+
+    fun getCoinDetails(coinId: String): Single<CoinDetailsResponse> {
+       return api.getCoinDetails(coinId)
     }
 
     fun getMarketChartLast24h(coinId: String, vsCurrency: String = "usd") =

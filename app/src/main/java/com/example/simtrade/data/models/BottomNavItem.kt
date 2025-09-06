@@ -1,4 +1,4 @@
-package com.example.simtrade.data.model
+package com.example.simtrade.data.models
 
 import androidx.compose.ui.graphics.vector.ImageVector
 

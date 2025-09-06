@@ -61,7 +61,8 @@ import com.example.simtrade.presentation.viewmodel.SortCriteria
 
 @Composable
 fun AllCryptosScreen(viewModel: CryptoViewModel,
-                     onNavigateToDetailScreen: () -> Unit) {
+                     onNavigateToDetailScreen: (String) -> Unit,
+                     onNavigateToWalletScreen: () -> Unit) {
     val allCryptoResult by viewModel.allCryptos.collectAsState()
     val selectedCurrency by viewModel.selectedCurrency.collectAsState()
     val supportedCurrencies = listOf("usd", "eur", "gbp", "pln", "uah")
@@ -75,8 +76,8 @@ fun AllCryptosScreen(viewModel: CryptoViewModel,
 
 
     Column(modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
+        .fillMaxSize()
+        .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Row(modifier = Modifier
@@ -88,7 +89,7 @@ fun AllCryptosScreen(viewModel: CryptoViewModel,
             BalanceCard(
                 balance = balance,
                 selectedCurrency = selectedCurrency,
-                onCardClick = onNavigateToDetailScreen,
+                onCardClick =  onNavigateToWalletScreen,
                 modifier = Modifier.weight(1F)
             )
 
@@ -223,7 +224,7 @@ fun AllCryptosScreen(viewModel: CryptoViewModel,
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .padding(vertical = 6.dp)
-                                    .clickable { /* onItemClick(coin.id) */ },
+                                    .clickable { onNavigateToDetailScreen(coin.id) },
                                 elevation = CardDefaults.cardElevation(6.dp)
                             ) {
                                 Row(

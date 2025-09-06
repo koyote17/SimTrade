@@ -1,4 +1,4 @@
-package com.example.simtrade.data.model
+package com.example.simtrade.data.models
 
 data class MarketChartResponse(
     val prices: List<List<Double>>,

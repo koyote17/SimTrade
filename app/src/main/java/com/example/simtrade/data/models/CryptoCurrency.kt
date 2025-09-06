@@ -1,7 +1,6 @@
-package com.example.simtrade.data.model
+package com.example.simtrade.data.models
 
 import com.google.gson.annotations.SerializedName
-import java.net.URL
 
 data class CryptoCurrency(
     val id: String,

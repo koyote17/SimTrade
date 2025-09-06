@@ -1,8 +1,9 @@
 package com.example.simtrade.data.remote
 
-import com.example.simtrade.data.model.CryptoCurrency
-import com.example.simtrade.data.model.ExchangeRateResponse
-import com.example.simtrade.data.model.MarketChartResponse
+import com.example.simtrade.data.models.CoinDetailsResponse
+import com.example.simtrade.data.models.CryptoCurrency
+import com.example.simtrade.data.models.ExchangeRateResponse
+import com.example.simtrade.data.models.MarketChartResponse
 import io.reactivex.rxjava3.core.Single
 import retrofit2.http.GET
 import retrofit2.http.Path
@@ -20,26 +21,14 @@ fun getCoinMarkets(
     @Query("price_change_percentage") priceChangePercentage: String = "24h"
 ): Single<List<CryptoCurrency>>
 
-<<<<<<< Updated upstream
-    @GET("coins/{id}")
-    fun getCoinDetails(
-        @Path("id") coinId: String,
-        @Query("localization") localization: String = "false",
-        @Query("sparkline") sparkline: Boolean = false,
-        @Query("community_data") communityData: Boolean = false,
-        @Query("developer_data") developerData: Boolean = false
-    ): Single<CoinDetailsResponse>
-=======
-
 @GET("coins/{id}")
 fun getCoinDetails(
     @Path("id") coinId: String,
-    @Query("localization") localization: String,
-    @Query("sparkline") sparkline: Boolean,
+    @Query("localization") localization: String = "false",
+    @Query("sparkline") sparkline: Boolean = false,
     @Query("community_data") communityData: Boolean = false,
     @Query("developer_data") developerData: Boolean = false
 ): Single<CoinDetailsResponse>
->>>>>>> Stashed changes
 
     @GET("coins/{id}/market_chart")
     fun getMarketChartLast24h(

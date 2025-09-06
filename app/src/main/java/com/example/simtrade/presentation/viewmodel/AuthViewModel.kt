@@ -4,7 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
-import com.example.simtrade.data.model.UserCredentials
+import com.example.simtrade.data.models.UserCredentials
 import com.google.firebase.auth.FirebaseAuth
 
 class AuthViewModel: ViewModel() {
