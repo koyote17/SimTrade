@@ -15,7 +15,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.simtrade.R
 import com.example.simtrade.presentation.components.BalanceCard
-import com.example.simtrade.presentation.components.CurrencySelector
 import com.example.simtrade.presentation.viewmodel.CryptoViewModel
 import com.example.simtrade.presentation.viewmodel.Result
 

@@ -55,6 +55,7 @@ class CryptoRepository(
     suspend fun getWalletItem(userId: Long, symbol: String) = walletDao.getWalletItem(userId, symbol)
     suspend fun updateWalletItem(wallet: WalletEntity) = walletDao.updateWalletItem(wallet)
     suspend fun insertWalletItem(wallet: WalletEntity) = walletDao.insertWalletItem(wallet)
+    suspend fun deleteWalletItem(wallet: WalletEntity) = walletDao.deleteWalletItem(wallet)
 
 }
 
